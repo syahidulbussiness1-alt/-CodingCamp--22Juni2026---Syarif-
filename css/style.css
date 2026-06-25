@@ -1,0 +1,638 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary:       #6C63FF;
+  --primary-light: #EEF0FF;
+  --income:        #22C55E;
+  --expense:       #EF4444;
+  --bg:            #F8F9FC;
+  --card:          #FFFFFF;
+  --text:          #1E1E2E;
+  --muted:         #6B7280;
+  --border:        #E5E7EB;
+  --shadow:        0 2px 12px rgba(0, 0, 0, 0.07);
+  --radius:        16px;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(135deg, #6C63FF 0%, #8B5CF6 100%);
+  color: #fff;
+  padding: 24px 20px 60px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+header p {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+/* ===== BALANCE CARD ===== */
+.balance-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: -40px 16px 0;
+  padding: 20px;
+}
+
+.balance-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.balance-amount {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 4px 0 16px;
+}
+
+.balance-amount.positive { color: var(--income); }
+.balance-amount.negative { color: var(--expense); }
+
+.balance-row {
+  display: flex;
+  gap: 12px;
+}
+
+.balance-box {
+  flex: 1;
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.balance-box span   { display: block; font-size: 0.75rem; color: var(--muted); }
+.balance-box strong { font-size: 1rem; font-weight: 700; }
+.balance-box.inc strong { color: var(--income); }
+.balance-box.exp strong { color: var(--expense); }
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+  padding: 20px 16px 0;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ===== SECTION TITLE ===== */
+.section-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+/* ===== CHART CARD ===== */
+.chart-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.chart-wrap {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 16px;
+}
+
+canvas#donutChart {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.chart-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.chart-center span   { display: block; font-size: 0.7rem; color: var(--muted); }
+.chart-center strong { font-size: 1rem; font-weight: 800; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.empty-chart {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 30px 0;
+}
+
+/* ===== BUDGET CARD ===== */
+.budget-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.budget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.budget-set-btn {
+  font-size: 0.75rem;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: none;
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.progress-bar-wrap {
+  background: var(--border);
+  border-radius: 99px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* ===== FORM CARD ===== */
+.form-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.type-toggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.type-btn {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--bg);
+  color: var(--muted);
+  transition: all 0.2s;
+}
+
+.type-btn.active-inc {
+  border-color: var(--income);
+  background: #F0FDF4;
+  color: var(--income);
+}
+
+.type-btn.active-exp {
+  border-color: var(--expense);
+  background: #FEF2F2;
+  color: var(--expense);
+}
+
+.form-group { margin-bottom: 12px; }
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--primary);
+}
+
+.add-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.add-btn:hover { opacity: 0.88; }
+
+/* ===== HISTORY CARD ===== */
+.history-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.clear-btn {
+  font-size: 0.75rem;
+  background: #FEF2F2;
+  color: var(--expense);
+  border: none;
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.filter-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  font-size: 0.75rem;
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.filter-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tx-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+
+.tx-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.tx-info { flex: 1; min-width: 0; }
+
+.tx-info .tx-desc {
+  font-weight: 600;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tx-info .tx-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.tx-right { text-align: right; flex-shrink: 0; }
+
+.tx-right .tx-amount {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.tx-right .tx-date {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.tx-delete {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0 4px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.tx-delete:hover { color: var(--expense); }
+
+.tx-empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 20px 0;
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  width: 100%;
+  max-width: 340px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+
+.modal h3 {
+  font-size: 1rem;
+  margin-bottom: 14px;
+}
+
+.modal input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  margin-bottom: 14px;
+}
+
+.modal input:focus { border-color: var(--primary); }
+
+.modal-actions { display: flex; gap: 10px; }
+
+.modal-actions button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-save   { background: var(--primary); color: #fff; }
+.btn-cancel {
+  background: var(--bg);
+  color: var(--muted);
+  border: 1.5px solid var(--border) !important;
+}
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1E1E2E;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 200;
+  white-space: nowrap;
+}
+
+.toast.show { opacity: 1; }
+
+/* =================================================================
+   RESPONSIVE LAYOUT
+   Mobile-first: satu kolom (default styles di atas sudah cukup).
+   Breakpoint tablet kecil: perbaikan minor header.
+   Breakpoint desktop (≥768px): 2-kolom grid.
+   ================================================================= */
+
+/* ── Tablet kecil (≥500px): header sedikit lebih tinggi ── */
+@media (min-width: 500px) {
+  header    { padding: 28px 20px 64px; }
+  header h1 { font-size: 1.6rem; }
+}
+
+/* ── Desktop (≥768px): layout 2 kolom ── */
+@media (min-width: 768px) {
+
+  /* Header lebih besar & padding lebih lega */
+  header {
+    padding: 32px 40px 72px;
+  }
+
+  header h1 {
+    font-size: 1.9rem;
+  }
+
+  header p {
+    font-size: 0.95rem;
+  }
+
+  /*
+   * Container jadi 2-kolom grid.
+   * Kolom kiri  (col 1): balance-card, chart-card, budget-card
+   * Kolom kanan (col 2): form-card, history-card
+   * Balance-card overlap header (margin negatif) tetap berfungsi
+   * karena kita pakai align-items: start.
+   */
+  .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    column-gap: 24px;
+    max-width: 1080px;
+    padding: 0 32px;
+    align-items: start;
+  }
+
+  /* ── Penempatan tiap card ke kolom yang tepat ── */
+
+  /* Kolom KIRI */
+  .balance-card { grid-column: 1; grid-row: 1; margin: -48px 0 0; }
+  .chart-card   { grid-column: 1; grid-row: 2; margin-top: 24px;  }
+  .budget-card  { grid-column: 1; grid-row: 3; }
+
+  /* Kolom KANAN */
+  .form-card    { grid-column: 2; grid-row: 1; margin-top: -48px; }
+  .history-card { grid-column: 2; grid-row: 2 / span 2;           }
+
+  /* ── Balance card: angka saldo lebih besar di desktop ── */
+  .balance-amount {
+    font-size: 2.4rem;
+  }
+
+  /* ── Chart: donut lebih besar dan terpusat ── */
+  .chart-wrap {
+    width: 220px;
+    height: 220px;
+  }
+
+  .chart-center strong {
+    font-size: 1.1rem;
+  }
+
+  /* ── History: scroll di dalam card agar tidak terlalu panjang ── */
+  .history-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tx-list {
+    max-height: 480px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* Scrollbar tipis & rapi */
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+    padding-right: 4px;
+  }
+
+  .tx-list::-webkit-scrollbar       { width: 5px; }
+  .tx-list::-webkit-scrollbar-track { background: transparent; }
+  .tx-list::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 99px;
+  }
+
+  /* ── Section title sedikit lebih besar ── */
+  .section-title {
+    font-size: 1rem;
+  }
+
+  /* ── Padding card lebih lega ── */
+  .balance-card,
+  .chart-card,
+  .budget-card,
+  .form-card,
+  .history-card {
+    padding: 24px;
+  }
+
+  /* ── Input & tombol sedikit lebih besar ── */
+  .form-group input,
+  .form-group select {
+    font-size: 0.95rem;
+    padding: 11px 14px;
+  }
+
+  .add-btn {
+    padding: 13px;
+    font-size: 1rem;
+  }
+
+  /* ── Legend grafik: rata kiri agar lebih rapi di kolom lebar ── */
+  .legend {
+    justify-content: flex-start;
+  }
+
+  .legend-item {
+    font-size: 0.82rem;
+  }
+}
