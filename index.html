@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,8 +10,13 @@
 
   <!-- ===== HEADER ===== -->
   <header>
-    <h1>💰 Budget Visualizer</h1>
-    <p>Pantau pengeluaran &amp; pemasukan harianmu</p>
+    <div class="header-inner">
+      <div>
+        <h1>💰 Budget Visualizer</h1>
+        <p>Pantau pengeluaran &amp; pemasukan harianmu</p>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">🌙</button>
+    </div>
   </header>
 
   <div class="container">
@@ -30,6 +35,33 @@
           <strong id="totalExpense">Rp 0</strong>
         </div>
       </div>
+    </div>
+
+    <!-- MONTHLY SUMMARY -->
+    <div class="summary-card">
+      <div class="summary-header">
+        <div class="section-title" style="margin:0">📅 Ringkasan Bulanan</div>
+        <div class="month-nav">
+          <button class="month-btn" id="prevMonth">&#8249;</button>
+          <span id="monthLabel">—</span>
+          <button class="month-btn" id="nextMonth">&#8250;</button>
+        </div>
+      </div>
+      <div class="summary-stats" id="summaryStats">
+        <div class="summary-box">
+          <span>Pemasukan</span>
+          <strong id="sumIncome" class="inc-text">Rp 0</strong>
+        </div>
+        <div class="summary-box">
+          <span>Pengeluaran</span>
+          <strong id="sumExpense" class="exp-text">Rp 0</strong>
+        </div>
+        <div class="summary-box">
+          <span>Selisih</span>
+          <strong id="sumBalance">Rp 0</strong>
+        </div>
+      </div>
+      <div class="summary-top" id="summaryTop"></div>
     </div>
 
     <!-- CHART: Spending by Category -->
@@ -54,7 +86,10 @@
     <div class="budget-card">
       <div class="budget-header">
         <div class="section-title" style="margin:0">🎯 Budget Bulanan</div>
-        <button class="budget-set-btn" onclick="openBudgetModal()">Atur Budget</button>
+        <div class="budget-actions">
+          <button class="budget-set-btn" onclick="openBudgetModal()">Atur Budget</button>
+          <button class="budget-set-btn" onclick="openLimitModal()">Limit Kategori</button>
+        </div>
       </div>
       <div class="progress-bar-wrap">
         <div class="progress-bar" id="progressBar" style="width:0%;"></div>
@@ -86,16 +121,10 @@
 
       <div class="form-group" id="categoryGroup">
         <label for="txCategory">Kategori</label>
-        <select id="txCategory">
-          <option value="Makanan">🍔 Makanan</option>
-          <option value="Transportasi">🚗 Transportasi</option>
-          <option value="Belanja">🛍️ Belanja</option>
-          <option value="Hiburan">🎮 Hiburan</option>
-          <option value="Kesehatan">💊 Kesehatan</option>
-          <option value="Tagihan">💡 Tagihan</option>
-          <option value="Pendidikan">📚 Pendidikan</option>
-          <option value="Lainnya">📦 Lainnya</option>
-        </select>
+        <div class="cat-row">
+          <select id="txCategory"></select>
+          <button class="cat-manage-btn" onclick="openCategoryModal()" title="Kelola Kategori">⚙️</button>
+        </div>
       </div>
 
       <button class="add-btn" onclick="addTransaction()">Tambah Transaksi</button>
@@ -107,17 +136,29 @@
         <div class="section-title" style="margin:0">📋 Riwayat Transaksi</div>
         <button class="clear-btn" onclick="clearAll()">Hapus Semua</button>
       </div>
-      <div class="filter-row">
-        <button class="filter-btn active" onclick="setFilter('all', this)">Semua</button>
-        <button class="filter-btn"        onclick="setFilter('expense', this)">Pengeluaran</button>
-        <button class="filter-btn"        onclick="setFilter('income', this)">Pemasukan</button>
+
+      <!-- Filter & Sort Row -->
+      <div class="filter-sort-row">
+        <div class="filter-row">
+          <button class="filter-btn active" onclick="setFilter('all', this)">Semua</button>
+          <button class="filter-btn"        onclick="setFilter('expense', this)">Pengeluaran</button>
+          <button class="filter-btn"        onclick="setFilter('income', this)">Pemasukan</button>
+        </div>
+        <select class="sort-select" id="sortSelect" onchange="setSort(this.value)">
+          <option value="newest">Terbaru</option>
+          <option value="oldest">Terlama</option>
+          <option value="highest">Terbesar</option>
+          <option value="lowest">Terkecil</option>
+          <option value="category">Kategori</option>
+        </select>
       </div>
+
       <div class="tx-list" id="txList"></div>
     </div>
 
   </div><!-- /container -->
 
-  <!-- BUDGET MODAL -->
+  <!-- ===== MODAL: BUDGET ===== -->
   <div class="modal-overlay" id="budgetModal">
     <div class="modal">
       <h3>🎯 Atur Budget Bulanan</h3>
@@ -125,6 +166,35 @@
       <div class="modal-actions">
         <button class="btn-cancel" onclick="closeBudgetModal()">Batal</button>
         <button class="btn-save"   onclick="saveBudget()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: CATEGORY MANAGER ===== -->
+  <div class="modal-overlay" id="categoryModal">
+    <div class="modal modal-wide">
+      <h3>⚙️ Kelola Kategori</h3>
+      <div class="cat-list" id="catList"></div>
+      <div class="cat-add-row">
+        <input type="text" id="newCatName"  placeholder="Nama kategori" maxlength="20" />
+        <input type="text" id="newCatEmoji" placeholder="Emoji" maxlength="4" />
+        <button class="btn-save btn-sm" onclick="addCustomCategory()">Tambah</button>
+      </div>
+      <div class="modal-actions" style="margin-top:14px;">
+        <button class="btn-cancel" onclick="closeCategoryModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: CATEGORY LIMIT ===== -->
+  <div class="modal-overlay" id="limitModal">
+    <div class="modal modal-wide">
+      <h3>🚨 Limit Pengeluaran per Kategori</h3>
+      <p class="modal-hint">Transaksi akan disorot merah jika melebihi limit kategori.</p>
+      <div class="limit-list" id="limitList"></div>
+      <div class="modal-actions" style="margin-top:14px;">
+        <button class="btn-cancel" onclick="closeLimitModal()">Tutup</button>
+        <button class="btn-save"   onclick="saveLimits()">Simpan</button>
       </div>
     </div>
   </div>
